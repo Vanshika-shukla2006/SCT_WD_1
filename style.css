@@ -1,0 +1,226 @@
+/* General Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #fffafc;
+    color: #333;
+    line-height: 1.6;
+}
+
+/* Navigation */
+nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background-color: #ffe6eb;
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    transition: background-color 0.3s ease;
+    z-index: 1000;
+}
+
+nav.scrolled {
+    background-color: #ffccd5;
+}
+
+nav .logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #d63384;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 1.5rem;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: #d63384;
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+nav ul li a:hover {
+    color: #a81e5d;
+}
+
+/* Header Section */
+header {
+    padding: 8rem 2rem 4rem;
+    text-align: center;
+    background-color: #ffeef2;
+}
+
+header h1 {
+    font-size: 2.5rem;
+    color: #d63384;
+    margin-bottom: 1rem;
+}
+
+header p {
+    font-size: 1.2rem;
+    color: #555;
+}
+
+/* Categories Section */
+.categories {
+    padding: 4rem 2rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    text-align: center;
+}
+
+.category-card {
+    background-color: #bd437c;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    padding: 1.5rem;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.category-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 16px rgba(0,0,0,0.1);
+}
+
+.category-img {
+    width: 100%;
+    border-radius: 12px;
+    margin-bottom: 1rem;
+}
+
+.category-btn {
+    background-color: #ffb6c1;
+    color: #cf637e;
+    border: none;
+    padding: 0.7rem 1.2rem;
+    border-radius: 25px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.category-btn:hover {
+    background-color: #d63384;
+}
+
+/* Cakes Section */
+.cakes {
+    display: none;
+    padding: 4rem 2rem;
+}
+
+.cake-card {
+    background-color: #ec8888;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    padding: 1.5rem;
+    margin: 1rem 0;
+    text-align: center;
+}
+
+.cake-card img {
+    width: 100%;
+    border-radius: 12px;
+    margin-bottom: 1rem;
+}
+
+.cake-card h3 {
+    color: #d63384;
+    margin-bottom: 0.5rem;
+}
+
+.cake-card p {
+    margin-bottom: 1rem;
+    font-size: 1.1rem;
+}
+
+/* Order Button */
+.order-btn {
+    background-color: #ff85a2;
+    color: #fff;
+    border: none;
+    padding: 0.7rem 1.5rem;
+    border-radius: 25px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.order-btn:hover {
+    background-color: #c2185b;
+}
+
+/* Popup Form */
+.order-form {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: #fff;
+    padding: 2rem;
+    border-radius: 15px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+    z-index: 2000;
+    width: 300px;
+}
+
+.order-form h2 {
+    margin-bottom: 1rem;
+    color: #d63384;
+}
+
+.order-form input {
+    width: 100%;
+    padding: 0.7rem;
+    margin: 0.5rem 0;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+}
+
+.order-form button {
+    width: 100%;
+    background-color: #ff85a2;
+    color: #fff;
+    border: none;
+    padding: 0.7rem;
+    border-radius: 25px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 0.5rem;
+}
+
+.order-form button:hover {
+    background-color: #c2185b;
+}
+
+/* Confirmation Message */
+.confirmation {
+    text-align: center;
+    font-size: 1.2rem;
+    color: #28a745;
+    margin-top: 1rem;
+}
+
+footer {
+    text-align: center;
+    padding: 2rem;
+    background-color: #ffe6eb;
+    margin-top: 2rem;
+}

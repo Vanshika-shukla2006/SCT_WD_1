@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Frost & Fancy - Cake Orders</title>
+  <style>
+    :root {
+      --pink-400: #f8b4c0;
+      --pink-100: #fff7f8;
+      --pink-600: #e98aa0;
+      --ink: #3a3a3a;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background-color: var(--pink-100);
+      color: var(--ink);
+      line-height: 1.6;
+      scroll-behavior: smooth;
+    }
+
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background: var(--pink-400);
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: background 0.3s;
+      z-index: 1000;
+    }
+
+    nav.scrolled {
+      background: var(--pink-100);
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    nav h1 {
+      font-size: 1.5rem;
+      color: var(--ink);
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 500;
+      transition: color 0.3s, border-bottom 0.3s;
+      padding-bottom: 4px;
+    }
+
+    nav ul li a:hover,
+    nav ul li a.active {
+      color: var(--pink-600);
+      border-bottom: 2px solid var(--pink-600);
+    }
+
+    section {
+      padding: 100px 20px;
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    .hero {
+      text-align: center;
+      padding-top: 120px;
+    }
+
+    .hero h2 {
+      font-size: 2rem;
+      color: var(--pink-600);
+      margin-bottom: 1rem;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      color: var(--ink);
+    }
+
+    .categories {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 2rem;
+    }
+
+    .category {
+      background: white;
+      border-radius: 1rem;
+      padding: 1.5rem;
+      width: 250px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.3s;
+    }
+
+    .category:hover {
+      transform: translateY(-5px);
+    }
+
+    .cakes {
+      display: none;
+      margin-top: 2rem;
+    }
+
+    .cakes.active {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+    }
+
+    .cake-card {
+      background: white;
+      border-radius: 1rem;
+      padding: 1rem;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+
+    .cake-card img {
+      width: 100%;
+      border-radius: 0.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .order-form {
+      display: none;
+      margin-top: 2rem;
+    }
+
+    .order-form.active {
+      display: block;
+    }
+
+    form input,
+    form button {
+      display: block;
+      width: 100%;
+      padding: 10px;
+      margin: 0.5rem 0;
+      border: 1px solid #ccc;
+      border-radius: 0.5rem;
+    }
+
+    form button {
+      background: var(--pink-400);
+      color: white;
+      border: none;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    form button:hover {
+      background: var(--pink-600);
+    }
+
+    .confirmation {
+      display: none;
+      margin-top: 2rem;
+      text-align: center;
+      font-size: 1.2rem;
+      color: var(--pink-600);
+    }
+
+  </style>
+</head>
+<body>
+
+  <nav>
+    <h4>Frost & Fancy</h4>
+    <ul>
+      <li><a href="#home" class="active">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <section id="home" class="hero">
+    <h3>Welcome to Frost & Fancy</h2>
+    <p>You've come to the right place to get your desired cakes! Sweet, quirky and made just for you.</p>
+  </section>
+
+  <section id="about">
+    <h2>About</h2>
+    <p>Frost & Fancy is a platform that connects you with the best bakeries in town. Browse our categories, choose your cake, and place your order seamlessly.At Frost and fancy, we create more than just cakes — we craft little moments of beauty and joy. Each treat is delicately designed with soft hues, airy textures, and flavors that feel like a sweet embrace. Our cakes are inspired by elegance and simplicity, perfect for celebrations big or small, or those everyday moments that deserve a touch of charm. Step into our world of pastel dreams and let every slice whisper a little sweetness into your day.</p>
+  </section>
+
+  <section id="services">
+    <h2>Our Cake Categories</h2>
+    <div class="categories">
+       
+      <div class="category" onclick="showCakes('birthday')">Birthday </div>
+      <div class="category" onclick="showCakes('wedding')">Wedding</div>
+      <div class="category" onclick="showCakes('congrats')">Congrats</div>
+    </div>
+
+    <div id="birthday" class="cakes">
+      <div class="cake-card">
+        <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587" height="550" width="100"  alt="Birthday Cake">
+        <p>Chocolate Delight - ₹700</p>
+        <button onclick="selectCake('Chocolate Delight - ₹1200')">Order</button>
+      </div>
+      <div class="cake-card">
+        <img src=https://imgs.search.brave.com/LpvbsyvM73e0dpye-_oB5UYFli9wZ05ncsOMTgjmLwA/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9pLnBp/bmltZy5jb20vb3Jp/Z2luYWxzL2EwL2Jj/L2Y0L2EwYmNmNDIx/OTNiZjI3NmRhMDdh/MGNjNGM4OWM1Mjk0/LmpwZw height="600" width="100" alt="Birthday Cake">
+        <p>Vanilla Bliss - ₹600</p>
+        <button onclick="selectCake('Vanilla Bliss - ₹1000')">Order</button>
+      </div>
+    </div>
+
+    <div id="wedding" class="cakes">
+      <div class="cake-card">
+        <img src=https://imgs.search.brave.com/tSci8XzFQmcQ2ISKoIfaaH2uMZSGS7fJC8JK1DXU160/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9pLnBp/bmltZy5jb20vb3Jp/Z2luYWxzLzQ4LzQ5/LzMzLzQ4NDkzMzQz/N2RmMzNkMGQ0ODA2/NDMxMzVhZDAxMGFk/LmpwZw  height="600" width="50" alt="Wedding Cake">
+        <p>Classic White - ₹3000</p>
+        <button onclick="selectCake('Classic White - ₹4500')">Order</button>
+      </div>
+    </div>
+
+    <div id="congrats" class="cakes">
+      <div class="cake-card">
+        <img src=https://imgs.search.brave.com/HYZtBEdmo723ZKwy3T23BYc3jEE3mcJEYYL9r1HgINM/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9pLnBp/bmltZy5jb20vb3Jp/Z2luYWxzL2JiL2Q4/LzhjL2JiZDg4Y2Iw/OTI3Y2UzMTZkZTEy/NDQzNDcxNGU4MjE5/LmpwZw  height="600" width="50" alt="Congrats Cake">
+        <p>Fruit Fiesta - ₹1000</p>
+        <button onclick="selectCake('Fruit Fiesta - ₹1500')">Order</button>
+      </div>
+    </div>
+
+    <div class="order-form" id="orderForm">
+      <h3>Place Your Order</h3>
+      <form onsubmit="confirmOrder(event)">
+        <input type="text" id="name" placeholder="Your Name" required>
+        <input type="email" id="email" placeholder="Your Email" required>
+        <input type="hidden" id="cakeName">
+        <button type="submit">Confirm Order</button>
+      </form>
+    </div>
+
+    <div class="confirmation" id="confirmation">
+      🎉 Thank you! Your order has been confirmed.
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>Contact Us</h2>
+    <p>Email: hello@frostandfancy.com</p>
+    <p>Phone: +91 98765 43210</p>
+  </section>
+
+  <script>
+    const nav = document.querySelector('nav');
+    const links = document.querySelectorAll('nav ul li a');
+
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 50);
+
+      let fromTop = window.scrollY + 60;
+      links.forEach(link => {
+        let section = document.querySelector(link.getAttribute('href'));
+        if (section.offsetTop <= fromTop && section.offsetTop + section.offsetHeight > fromTop) {
+          links.forEach(l => l.classList.remove('active'));
+          link.classList.add('active');
+        }
+      });
+    });
+
+    function showCakes(category) {
+      document.querySelectorAll('.cakes').forEach(c => c.classList.remove('active'));
+      document.getElementById(category).classList.add('active');
+      document.getElementById('orderForm').classList.remove('active');
+      document.getElementById('confirmation').style.display = 'none';
+    }
+
+    function selectCake(cake) {
+      document.getElementById('cakeName').value = cake;
+      document.getElementById('orderForm').classList.add('active');
+      document.getElementById('confirmation').style.display = 'none';
+    }
+
+    function confirmOrder(event) {
+      event.preventDefault();
+      document.getElementById('orderForm').classList.remove('active');
+      document.getElementById('confirmation').style.display = 'block';
+    }
+  </script>
+
+</body>
+</html>
